@@ -1,10 +1,11 @@
-
+#representation of a batch in the store
 class Batch:
     def __init__(self):
         self.id = None
         self.product_id = None
         self.expiration_date = None
         self.quantity = None
+
     def set_batch(self, id, product_id, expiration_date, quantity):
         self.id = id
         self.product_id = product_id

@@ -1,3 +1,4 @@
+#representation of a product in the store
 class Product:
     def __init__(self):
        self.id = None
