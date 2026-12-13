@@ -10,14 +10,16 @@ class Product:
        self.category = None
        self.active = True
 
-    def set_product(self, id, name, barcode, unit_type, price, quantity, category):
-        self.id = id
+    def set_product(self,  name, barcode, unit_type, price, quantity):
         self.name = name
         self.barcode = barcode
         self.unit_type = unit_type
-        self.price = price
-        self.quantity = quantity
-        self.category = category
+        if isinstance(price, str):
+            self.price = float(price)
+        self.price = int(round(self.price.replace(',', '.'))*100)
+        if isinstance(quantity, str):
+            self.quantity = float(quantity)
+        self.quantity = int(round(self.quantity.replace(',', '.'))*100)
     def get_product(self):
         return {
             "id": self.id,
@@ -33,3 +35,6 @@ class Product:
         self.active = False
     def get_id(self):
         return self.id
+    def set_product_in_database(self):
+        from database.schema import set_data_product
+        set_data_product(self.name, self.barcode, self.unit_type, self.price, self.quantity)
