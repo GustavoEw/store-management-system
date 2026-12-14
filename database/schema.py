@@ -1,4 +1,5 @@
 import sqlite3
+from unicodedata import name
 #connect to the database
 conn = sqlite3.connect('data/store.db')
 #enable foreign key support
@@ -16,12 +17,20 @@ if not context.fetchone():
                         barcode TEXT ,
                         unit_type TEXT NOT NULL,
                         price INTEGER NOT NULL,
-                        quantity INTEGER NOT NULL,
+                        quantity INTEGER NOT NULL
                     )''')
 #function to insert a new product into the products table
 def set_data_product(name, barcode, unit_type, price, quantity):
-    cursor.execute('''INSERT INTO products (name, barcode, unit_type, price, quantity, category)
-                      VALUES (?, ?, ?, ?, ?, ?)''', (name, barcode, unit_type, price, quantity, None))
-    conn.commit()
+    print("Inserting product into database:", name, barcode, unit_type, price, quantity)
 
-conn.close()
+    cursor.execute(
+        "INSERT INTO products (name, barcode, unit_type, price, quantity) VALUES (?, ?, ?, ?, ?)",
+        (name, barcode, unit_type, price, quantity)
+    )
+
+    conn.commit()
+    conn.close()
+def get_all_products_data():
+    cursor.execute("SELECT * FROM products")
+    products = cursor.fetchall()
+    return products

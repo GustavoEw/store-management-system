@@ -14,12 +14,15 @@ class Product:
         self.name = name
         self.barcode = barcode
         self.unit_type = unit_type
+        if unit_type == "Unidade":
+            self.quantity = int(quantity)
+        elif unit_type == "Quilograma": 
+            self.quantity = int(quantity*1000)
+            
         if isinstance(price, str):
             self.price = float(price)
-        self.price = int(round(self.price.replace(',', '.'))*100)
-        if isinstance(quantity, str):
-            self.quantity = float(quantity)
-        self.quantity = int(round(self.quantity.replace(',', '.'))*100)
+        self.price = int(self.price*100)
+
     def get_product(self):
         return {
             "id": self.id,
